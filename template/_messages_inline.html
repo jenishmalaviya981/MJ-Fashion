@@ -1,0 +1,6 @@
+{% for message in messages %}
+  <div class="notice notice--{{ message.tags }}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">
+    <span class="notice__text">{{ message }}</span>
+    <button type="button" class="notice__close" data-dismiss aria-label="Dismiss message">&times;</button>
+  </div>
+{% endfor %}

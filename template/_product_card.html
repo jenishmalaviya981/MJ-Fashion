@@ -1,0 +1,20 @@
+<article class="tag-card">
+  <div class="tag-card__top"><span class="tag-card__eyelet" aria-hidden="true"></span></div>
+  <div class="tag-card__media">
+    <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy" width="400" height="400"
+         onerror="this.parentNode.classList.add('is-missing');this.remove()">
+    <i class="bi bi-image" aria-hidden="true"></i>
+  </div>
+  <div class="tag-card__body">
+    <h3 class="tag-card__name">{{ product.name }}</h3>
+    <p class="tag-card__desc">{{ product.description }}</p>
+    {% if product.rating %}<p class="tag-card__rating"><span aria-hidden="true">★</span> {{ product.rating }}<span class="visually-hidden"> out of 5 stars</span></p>{% endif %}
+  </div>
+  <div class="tag-card__stub">
+    <span class="tag-card__price">₹{{ product.price|floatformat:"0g" }}</span>
+    <button type="button" class="btn-mj btn-mj--sm add-cart"
+            data-name="{{ product.name }}" data-price="{{ product.price }}" data-image="{{ product.image }}">
+      <i class="bi bi-bag-plus" aria-hidden="true"></i> Add to cart
+    </button>
+  </div>
+</article>

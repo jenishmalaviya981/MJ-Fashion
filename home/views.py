@@ -12,37 +12,43 @@ products = [
         "name": "Wireless Headphones",
         "price": 2999,
         "description": "Premium sound quality with noise cancellation.",
-        "image": "/static/headphone.webp"
+        "image": "/static/headphone.webp",
+        "rating": 4.8
     },
     {
         "name": "Smart Watch",
         "price": 4499,
         "description": "Track fitness, heart rate, and notifications.",
-        "image": "/static/smartwatch.webp"
+        "image": "/static/smartwatch.webp",
+        "rating": 4.9
     },
     {
         "name": "Gaming Mouse",
         "price": 1299,
         "description": "RGB lighting with high-precision sensor.",
-        "image": "/static/gamingmoues.jpg"
+        "image": "/static/gamingmoues.jpg",
+        "rating": 4.6
     },
     {
         "name": "Bluetooth Speaker",
         "price": 1999,
         "description": "Portable speaker with deep bass sound.",
-        "image": "/static/bluetoothspekar.webp"
+        "image": "/static/bluetoothspekar.webp",
+        "rating": 4.7
     },
     {
         "name": "Laptop Backpack",
         "price": 899,
         "description": "Water-resistant backpack with USB charging port.",
-        "image": "/static/laptopbackpack.avif"
+        "image": "/static/laptopbackpack.avif",
+        "rating": 4.5
     },
     {
         "name": "Wireless Keyboard",
         "price": 1499,
         "description": "Slim design with long battery life.",
-        "image": "/static/keyboard.webp"
+        "image": "/static/keyboard.webp",
+        "rating": 4.4
     }
 ]
 
@@ -50,6 +56,7 @@ products = [
 def register(request):
     if request.method == "POST":
         username = request.POST.get('username')
+        email = request.POST.get('email', '').strip()
         password = request.POST.get('password')
         confirm_password = request.POST.get('confirm_password')
 
@@ -63,6 +70,7 @@ def register(request):
 
         User.objects.create_user(
             username=username,
+            email=email,
             password=password
         )
 
@@ -74,7 +82,10 @@ def register(request):
 def index(request):
     if request.user.is_anonymous:
         return redirect("/login")
-    return render(request, 'index.html')
+    return render(request, 'index.html', {
+        'products': products,
+        'featured': products[:3],
+    })
 
 def loginuser(request):
     if request.method=='POST':

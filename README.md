@@ -80,10 +80,6 @@ MJ-Fashion/
 └── README.md
 ```
 
-## Screenshots
-
-Add screenshots of your website here.
-
 ## Author
 
 Jenish Malaviya
